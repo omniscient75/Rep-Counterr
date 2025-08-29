@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+# Enable TensorFlow 1.x compatibility mode
+tf.disable_v2_behavior()
 import cv2
 import time
 import argparse
@@ -89,7 +91,7 @@ def main():
                 displacement_bwd_result.squeeze(axis=0),
                 output_stride=output_stride,
                 max_pose_detections=10,
-                min_pose_score=0.4)
+                min_pose_score=0.1)  # Lowered from 0.4
             keypoint_coords *= output_scale # Normalising the output against the resolution
 
             if(isinstance(previous_pose, str)): # if previous_pose was not inialised, assign the current keypoints to it
@@ -103,7 +105,7 @@ def main():
 
             image = posenet.draw_skel_and_kp(
                 display_image, pose_scores, keypoint_scores, keypoint_coords,
-                min_pose_score=0.4, min_part_score=0.1)
+                min_pose_score=0.1, min_part_score=0.05)  # Lowered from 0.4/0.1
 
             # OpenCV does not recognise the use of \n delimeter
             y0, dy = 20, 20

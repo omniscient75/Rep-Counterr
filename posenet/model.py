@@ -42,11 +42,11 @@ def load_model(model_id, sess, model_dir=MODEL_DIR):
         convert(model_ord, model_dir, check=False)
         assert os.path.exists(model_path)
 
-    with tf.gfile.GFile(model_path, 'rb') as f:
-        graph_def = tf.GraphDef()
+    with tf.compat.v1.gfile.GFile(model_path, 'rb') as f:
+        graph_def = tf.compat.v1.GraphDef()
     graph_def.ParseFromString(f.read())
     sess.graph.as_default()
-    tf.import_graph_def(graph_def, name='')
+    tf.compat.v1.import_graph_def(graph_def, name='')
 
     if DEBUG_OUTPUT:
         graph_nodes = [n for n in graph_def.node]

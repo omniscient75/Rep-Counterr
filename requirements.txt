@@ -1,5 +1,6 @@
-tensorflow-gpu
-scipy
+tensorflow
+scipy>=1.8.0
 pyyaml
-opencv-python==3.4
+opencv-python>=4.5.1
+numpy>=1.23.5
 
